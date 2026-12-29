@@ -4,218 +4,302 @@
 <meta charset="UTF-8">
 <title>GTA: Криминальная Россия 2 (2006)</title>
 <style>
-  body { margin: 0; overflow: hidden; background: #111; font-family: Arial, sans-serif; user-select: none; }
-  #hud { position: fixed; top: 15px; left: 20px; color: #4f4; font-size: 20px; font-weight: bold; text-shadow: 2px 2px #000; z-index: 5; }
-  #quest { position: fixed; top: 55px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.78); color: #ffd43b; padding: 10px 22px; border-radius: 8px; font-size: 17px; text-align: center; border: 1px solid #555; z-index: 5; }
-  #help { position: fixed; bottom: 14px; left: 20px; color: #eee; background: rgba(0,0,0,0.65); padding: 7px 14px; border-radius: 6px; font-size: 14px; z-index: 5; }
-  #cross { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #ff3b3b; font-size: 26px; font-weight: bold; pointer-events: none; z-index: 5; }
-  #menu { position: fixed; inset: 0; background: rgba(10,10,14,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; color: #fff; }
-  #menu img { width: 140px; height: 140px; border-radius: 18px; border: 3px solid #ffa94d; margin-bottom: 16px; object-fit: cover; }
-  #menu h1 { color: #ffa94d; margin: 0 0 24px; font-size: 32px; text-align: center; }
-  #menu button { padding: 14px 36px; font-size: 20px; background: #2b8a3e; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
-  #menu button:hover { background: #37b24d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow: hidden; background: #0d0f14; font-family: 'Segoe UI', Arial, sans-serif; user-select: none; color: #fff; }
+  #hud { position: fixed; top: 15px; left: 20px; color: #51cf66; font-size: 20px; font-weight: bold; text-shadow: 2px 2px #000; z-index: 5; display: none; }
+  #quest { position: fixed; top: 55px; left: 50%; transform: translateX(-50%); background: rgba(10,12,18,0.85); color: #ffd43b; padding: 10px 24px; border-radius: 8px; font-size: 17px; text-align: center; border: 1px solid #495057; z-index: 5; display: none; }
+  #help { position: fixed; bottom: 14px; left: 20px; color: #eee; background: rgba(0,0,0,0.7); padding: 8px 14px; border-radius: 6px; font-size: 14px; z-index: 5; display: none; }
+  #cross { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #ff4d4d; font-size: 26px; font-weight: bold; pointer-events: none; z-index: 5; display: none; }
+
+  /* Полноценное Главное Меню */
+  #menu { position: fixed; inset: 0; background: radial-gradient(circle at center, #1e2436 0%, #090a0f 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 20; }
+  .menu-card { background: rgba(15, 17, 26, 0.92); border: 2px solid #f59f00; border-radius: 16px; padding: 32px 44px; text-align: center; box-shadow: 0 0 40px rgba(245, 159, 0, 0.25); max-width: 520px; width: 92%; }
+  .menu-card img { width: 120px; height: 120px; border-radius: 16px; border: 3px solid #f59f00; margin-bottom: 12px; object-fit: cover; }
+  .menu-card h1 { color: #fcc419; margin: 0 0 6px; font-size: 28px; letter-spacing: 1px; }
+  .menu-card p.sub { color: #adb5bd; margin: 0 0 22px; font-size: 15px; }
+  .m-btn { display: block; width: 100%; padding: 13px 20px; margin-bottom: 11px; font-size: 17px; font-weight: bold; color: #fff; background: #212529; border: 1px solid #495057; border-radius: 8px; cursor: pointer; transition: 0.15s; }
+  .m-btn:hover { background: #f59f00; color: #000; border-color: #fcc419; transform: scale(1.02); }
+  .m-btn.primary { background: #2b8a3e; border-color: #40c057; }
+  .m-btn.primary:hover { background: #37b24d; color: #fff; }
+  .m-btn.danger { background: #862e2e; border-color: #fa5252; margin-bottom: 0; }
+  .m-btn.danger:hover { background: #c92a2a; color: #fff; }
+  #controlsBox { display: none; text-align: left; background: #141720; padding: 14px; border-radius: 8px; margin-bottom: 14px; font-size: 14px; line-height: 1.6; border: 1px solid #343a40; }
 </style>
 </head>
 <body>
+
 <div id="menu">
-  <img src="icon.png" alt="Логотип" onerror="this.style.display='none'">
-  <h1>GTA: КРИМИНАЛЬНАЯ РОССИЯ 2<br><span style="font-size:18px;color:#ccc">2006 ГОД — ИЗДАНИЕ ДЛЯ ПК (.EXE)</span></h1>
-  <button id="startBtn">ИГРАТЬ (НАЖМИ ДЛЯ СТАРТА)</button>
+  <div class="menu-card">
+    <img src="icon.png" alt="Лого" onerror="this.style.display='none'">
+    <h1>GTA: КРИМИНАЛЬНАЯ РОССИЯ 2</h1>
+    <p class="sub">2006 ГОД • ОФИЦИАЛЬНОЕ ИЗДАНИЕ ДЛЯ ПК</p>
+
+    <div id="controlsBox">
+      <b>УПРАВЛЕНИЕ В ИГРЕ:</b><br>
+      • <b>W A S D</b> — бег / езда на машине<br>
+      • <b>Мышь</b> — поворот камеры и прицел<br>
+      • <b>ЛКМ</b> — стрельба из АК-47 / ПМ<br>
+      • <b>F</b> — сесть в машину или выйти<br>
+      • <b>G</b> — украсть Sega / сдать в Ломбард / перекраска в Гараже<br>
+      • <b>Esc</b> — вернуться в главное меню
+    </div>
+
+    <button class="m-btn primary" id="btnStory">1. СЮЖЕТНАЯ ИГРА (2006 ГОД)</button>
+    <button class="m-btn" id="btnFree">2. СВОБОДНЫЙ РЕЖИМ (25 000 ₽)</button>
+    <button class="m-btn" id="btnHelp">3. УПРАВЛЕНИЕ И ПОМОЩЬ</button>
+    <button class="m-btn danger" id="btnExit">4. ВЫХОД ИЗ ИГРЫ</button>
+  </div>
 </div>
+
 <div id="hud">2006 ГОД | HP: 100 | 1500 ₽ | РОЗЫСК: НЕТ</div>
 <div id="quest">ГЛАВА 1: Зайди в Магазин Техники (синий маркер) и укради Sega [G]!</div>
 <div id="cross">+</div>
-<div id="help">WASD - движение | Мышь - обзор | ЛКМ - стрелять из АК-47 | F - сесть/выйти из авто | G - действие</div>
-
-<script src="https://cloudflare.com"></script>
+<div id="help">WASD - движение | ЛКМ - стрелять | F - тачка | G - действие | Esc - Главное меню</div>
+<script src="three.min.js"></script>
 <script>
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1b2238);
-scene.fog = new THREE.FogExp2(0x2a1f1d, 0.0045);
+// Кнопки главного меню подключаются СРАЗУ и работают в 100% случаев
+let gameStarted = false, freeMode = false;
+let money = 1500, hp = 100, stars = 0, loot = '', mission = 0;
 
-const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 600);
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffb870, 0x222638, 0.9));
-const sun = new THREE.DirectionalLight(0xffa858, 1.1);
-sun.position.set(60, 90, 40);
-sun.castShadow = true;
-scene.add(sun);
-
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: 0x1c1c1f }));
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
-
-function addBox(x, y, z, w, h, d, col, em = 0) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: col, emissive: em }));
-  m.position.set(x, y, z);
-  m.castShadow = true; m.receiveShadow = true;
-  scene.add(m);
-  return m;
+function launchGame(isFree) {
+  freeMode = isFree;
+  if (isFree) {
+    money = 25000;
+    document.getElementById('quest').innerText = 'СВОБОДНЫЙ РЕЖИМ (2006): Грабь Магазин Техники, врывайся в квартиры и гоняй!';
+  } else {
+    money = 1500;
+    document.getElementById('quest').innerText = 'ГЛАВА 1: Зайди в Магазин Техники (синий маркер) и укради Sega [G]!';
+  }
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('hud').style.display = 'block';
+  document.getElementById('quest').style.display = 'block';
+  document.getElementById('help').style.display = 'block';
+  document.getElementById('cross').style.display = 'block';
+  gameStarted = true;
+  if (window.lockPointer) window.lockPointer();
 }
 
-const spots = [];
-for (let x = -4; x <= 4; x++) {
-  for (let z = -4; z <= 4; z++) {
-    const cx = x * 32, cz = z * 32;
-    addBox(cx + 16, 0.02, cz, 0.3, 0.02, 12, 0xd4af37);
-    addBox(cx, 0.02, cz + 16, 12, 0.02, 0.3, 0xd4af37);
-    if (Math.abs(x) <= 1 && Math.abs(z) <= 1) continue;
-    const h = 14 + ((Math.abs(x * 7 + z * 3) % 4) * 5);
-    addBox(cx, h / 2, cz, 14, h, 14, (x + z) % 2 === 0 ? 0x5c4b3c : 0x3b4958);
-    for (let wy = 3; wy < h - 2; wy += 4) {
-      if ((wy + x) % 2 === 0) addBox(cx, wy, cz + 7.05, 9, 1.4, 0.1, 0xffd43b, 0x886611);
-    }
-    spots.push({ x: cx, z: cz + 9, type: 'flat', used: false });
+document.getElementById('btnStory').onclick = () => launchGame(false);
+document.getElementById('btnFree').onclick = () => launchGame(true);
+document.getElementById('btnHelp').onclick = () => {
+  const box = document.getElementById('controlsBox');
+  box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+};
+document.getElementById('btnExit').onclick = () => { window.close(); };
+
+// Если локального three.min.js нет в папке, подгружаем из сети автоматически
+function init3D() {
+  if (typeof THREE === 'undefined') {
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com';
+    s.onload = startEngine;
+    document.body.appendChild(s);
+  } else {
+    startEngine();
   }
 }
 
-addBox(32, 3, 0, 14, 6, 14, 0x1c7ed6);
-addBox(23, 1.5, 0, 2, 3, 2, 0x3bc9db, 0x1098ad);
-spots.push({ x: 23, z: 0, type: 'tech' });
+function startEngine() {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1b2238);
+  scene.fog = new THREE.FogExp2(0x2a1f1d, 0.0045);
 
-addBox(0, 3, 64, 14, 6, 14, 0xc92a2a);
-addBox(0, 1.5, 55, 2, 3, 2, 0xffd43b, 0x997700);
-spots.push({ x: 0, z: 55, type: 'pawn' });
+  const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.1, 600);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  document.body.appendChild(renderer.domElement);
 
-addBox(-32, 3, 0, 14, 6, 14, 0x2b8a3e);
-addBox(-23, 1.5, 0, 2, 3, 2, 0xff922b, 0x994400);
-spots.push({ x: -23, z: 0, type: 'garage' });
+  window.lockPointer = () => { try { renderer.domElement.requestPointerLock(); } catch (e) {} };
+  renderer.domElement.onclick = () => { if (gameStarted) window.lockPointer(); };
 
-function makePerson(x, z, col) {
-  const g = new THREE.Group();
-  g.position.set(x, 0, z);
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 0.4), new THREE.MeshStandardMaterial({ color: col }));
-  body.position.y = 1.1; g.add(body);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), new THREE.MeshStandardMaterial({ color: 0xe0b090 }));
-  head.position.y = 1.9; g.add(head);
-  scene.add(g);
-  return g;
-}
+  scene.add(new THREE.HemisphereLight(0xffb870, 0x222638, 0.9));
+  const sun = new THREE.DirectionalLight(0xffa858, 1.1);
+  sun.position.set(60, 90, 40);
+  sun.castShadow = true;
+  scene.add(sun);
 
-const player = makePerson(0, 0, 0x111111);
-const cars = [];
-function makeCar(x, z, col, police = false) {
-  const g = new THREE.Group();
-  g.position.set(x, 0, z);
-  const b1 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.7, 4.6), new THREE.MeshStandardMaterial({ color: col, metalness: 0.5, roughness: 0.25 }));
-  b1.position.y = 0.6; g.add(b1);
-  const b2 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.6, 2.3), new THREE.MeshStandardMaterial({ color: police ? 0x1864ab : col }));
-  b2.position.set(0, 1.2, 0.2); g.add(b2);
-  scene.add(g);
-  cars.push({ g, police, speed: 0, ai: true });
-  return g;
-}
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: 0x1c1c1f }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
 
-let myCar = makeCar(6, 6, 0x0b0b0d, false);
-cars[0].ai = false;
-for (let i = 0; i < 12; i++) makeCar(-90 + i * 16, (i % 2 === 0 ? 16 : -16), i % 3 === 0 ? 0xffffff : 0xd9480f, i % 3 === 0);
+  function addBox(x, y, z, w, h, d, col, em = 0) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: col, emissive: em }));
+    m.position.set(x, y, z);
+    m.castShadow = true; m.receiveShadow = true;
+    scene.add(m);
+    return m;
+  }
 
-const npcs = [];
-const palette = [0x228be6, 0xfa5252, 0x40c057, 0xfab005, 0x495057];
-for (let i = 0; i < 90; i++) {
-  const p = makePerson((Math.random() - 0.5) * 180, (Math.random() - 0.5) * 180, palette[i % 5]);
-  npcs.push({ g: p, dir: Math.random() * Math.PI * 2, drunk: i > 72, stun: 0 });
-}
-let inCar = false, yaw = 0, pitch = 0.25, speed = 0, hp = 100, money = 1500, stars = 0, loot = '', mission = 0;
-const keys = {}, bullets = [];
-
-onkeydown = e => {
-  keys[e.code] = true;
-  if (e.code === 'KeyF') {
-    if (!inCar) {
-      for (const c of cars) if (player.position.distanceTo(c.g.position) < 5) { myCar = c.g; c.ai = false; inCar = true; player.visible = false; break; }
-    } else if (Math.abs(speed) < 0.2) {
-      inCar = false; player.visible = true; player.position.copy(myCar.position).add(new THREE.Vector3(2.5, 0, 0));
+  const spots = [];
+  for (let x = -4; x <= 4; x++) {
+    for (let z = -4; z <= 4; z++) {
+      const cx = x * 32, cz = z * 32;
+      addBox(cx + 16, 0.02, cz, 0.3, 0.02, 12, 0xd4af37);
+      addBox(cx, 0.02, cz + 16, 12, 0.02, 0.3, 0xd4af37);
+      if (Math.abs(x) <= 1 && Math.abs(z) <= 1) continue;
+      const h = 14 + ((Math.abs(x * 7 + z * 3) % 4) * 5);
+      addBox(cx, h / 2, cz, 14, h, 14, (x + z) % 2 === 0 ? 0x5c4b3c : 0x3b4958);
+      for (let wy = 3; wy < h - 2; wy += 4) {
+        if ((wy + x) % 2 === 0) addBox(cx, wy, cz + 7.05, 9, 1.4, 0.1, 0xffd43b, 0x886611);
+      }
+      spots.push({ x: cx, z: cz + 9, type: 'flat', used: false });
     }
   }
-  if (e.code === 'KeyG') {
-    const pos = inCar ? myCar.position : player.position;
-    for (const s of spots) {
-      if (Math.hypot(pos.x - s.x, pos.z - s.z) < 6) {
-        if (s.type === 'tech' && !loot) {
-          loot = 'SEGA MEGA DRIVE'; stars = Math.min(5, stars + 2);
-          document.getElementById('quest').innerText = 'УКРАДЕНА SEGA! РОЗЫСК ★★ — ВЕЗИ В ЛОМБАРД НА ЮГЕ [G]!';
-          if (mission === 0) mission = 1;
-        } else if (s.type === 'pawn' && loot) {
-          money += 2500; loot = '';
-          document.getElementById('quest').innerText = 'SEGA СДАНА (+2500 ₽)! ЕЗЖАЙ В ГАРАЖ НА ЗАПАДЕ И ПЕРЕКРАСЬ ТАЧКУ [G]!';
-          if (mission === 1) mission = 2;
-        } else if (s.type === 'garage' && stars > 0 && money >= 500) {
-          money -= 500; stars = 0;
-          document.getElementById('quest').innerText = 'ТАЧКА ПЕРЕКРАШЕНА (-500 ₽) — РОЗЫСК СНЯТ! СВОБОДНАЯ ИГРА!';
-        } else if (s.type === 'flat' && !inCar) {
-          hp = 100;
-          if (!s.used) { s.used = true; money += 600; stars = Math.min(5, stars + 1); }
-          document.getElementById('quest').innerText = 'НАЛЁТ НА КВАРТИРУ: HP 100%, +600 ₽, НО СОСЕДИ ВЫЗВАЛИ МИЛИЦИЮ (★)!';
+  addBox(32, 3, 0, 14, 6, 14, 0x1c7ed6);
+  addBox(23, 1.5, 0, 2, 3, 2, 0x3bc9db, 0x1098ad);
+  spots.push({ x: 23, z: 0, type: 'tech' });
+
+  addBox(0, 3, 64, 14, 6, 14, 0xc92a2a);
+  addBox(0, 1.5, 55, 2, 3, 2, 0xffd43b, 0x997700);
+  spots.push({ x: 0, z: 55, type: 'pawn' });
+
+  addBox(-32, 3, 0, 14, 6, 14, 0x2b8a3e);
+  addBox(-23, 1.5, 0, 2, 3, 2, 0xff922b, 0x994400);
+  spots.push({ x: -23, z: 0, type: 'garage' });
+
+  function makePerson(x, z, col) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 0.4), new THREE.MeshStandardMaterial({ color: col }));
+    body.position.y = 1.1; g.add(body);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.45), new THREE.MeshStandardMaterial({ color: 0xe0b090 }));
+    head.position.y = 1.9; g.add(head);
+    scene.add(g);
+    return g;
+  }
+
+  const player = makePerson(0, 0, 0x111111);
+  const cars = [];
+  function makeCar(x, z, col, police = false) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    const b1 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.7, 4.6), new THREE.MeshStandardMaterial({ color: col, metalness: 0.5, roughness: 0.25 }));
+    b1.position.y = 0.6; g.add(b1);
+    const b2 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.6, 2.3), new THREE.MeshStandardMaterial({ color: police ? 0x1864ab : col }));
+    b2.position.set(0, 1.2, 0.2); g.add(b2);
+    scene.add(g);
+    cars.push({ g, police, speed: 0, ai: true });
+    return g;
+  }
+
+  let myCar = makeCar(6, 6, 0x0b0b0d, false);
+  cars[0].ai = false;
+  for (let i = 0; i < 12; i++) makeCar(-90 + i * 16, (i % 2 === 0 ? 16 : -16), i % 3 === 0 ? 0xffffff : 0xd9480f, i % 3 === 0);
+
+  const npcs = [];
+  const palette = [0x228be6, 0xfa5252, 0x40c057, 0xfab005, 0x495057];
+  for (let i = 0; i < 90; i++) {
+    const p = makePerson((Math.random() - 0.5) * 180, (Math.random() - 0.5) * 180, palette[i % 5]);
+    npcs.push({ g: p, dir: Math.random() * Math.PI * 2, drunk: i > 72, stun: 0 });
+  }
+
+  let inCar = false, yaw = 0, pitch = 0.25, speed = 0;
+  const keys = {}, bullets = [];
+
+  onkeydown = e => {
+    if (e.code === 'Escape') {
+      gameStarted = false;
+      document.getElementById('menu').style.display = 'flex';
+      try { document.exitPointerLock(); } catch (err) {}
+      return;
+    }
+    keys[e.code] = true;
+    if (e.code === 'KeyF') {
+      if (!inCar) {
+        for (const c of cars) if (player.position.distanceTo(c.g.position) < 5) { myCar = c.g; c.ai = false; inCar = true; player.visible = false; break; }
+      } else if (Math.abs(speed) < 0.2) {
+        inCar = false; player.visible = true; player.position.copy(myCar.position).add(new THREE.Vector3(2.5, 0, 0));
+      }
+    }
+    if (e.code === 'KeyG') {
+      const pos = inCar ? myCar.position : player.position;
+      for (const s of spots) {
+        if (Math.hypot(pos.x - s.x, pos.z - s.z) < 6) {
+          if (s.type === 'tech' && !loot) {
+            loot = 'SEGA MEGA DRIVE'; stars = Math.min(5, stars + 2);
+            document.getElementById('quest').innerText = 'УКРАДЕНА SEGA! РОЗЫСК ★★ — ВЕЗИ В ЛОМБАРД НА ЮГЕ [G]!';
+          } else if (s.type === 'pawn' && loot) {
+            money += 2500; loot = '';
+            document.getElementById('quest').innerText = 'SEGA СДАНА (+2500 ₽)! ЕЗЖАЙ В ГАРАЖ НА ЗАПАДЕ И ПЕРЕКРАСЬ ТАЧКУ [G]!';
+          } else if (s.type === 'garage' && stars > 0 && money >= 500) {
+            money -= 500; stars = 0;
+            document.getElementById('quest').innerText = 'ТАЧКА ПЕРЕКРАШЕНА (-500 ₽) — РОЗЫСК СНЯТ! СВОБОДНАЯ ИГРА!';
+          } else if (s.type === 'flat' && !inCar) {
+            hp = 100;
+            if (!s.used) { s.used = true; money += 600; stars = Math.min(5, stars + 1); }
+            document.getElementById('quest').innerText = 'НАЛЁТ НА КВАРТИРУ: HP 100%, +600 ₽, НО СОСЕДИ ВЫЗВАЛИ МИЛИЦИЮ (★)!';
+          }
         }
       }
     }
+  };
+  onkeyup = e => keys[e.code] = false;
+
+  onmousemove = e => { if (gameStarted && document.pointerLockElement === renderer.domElement) { yaw -= e.movementX * 0.003; pitch = Math.max(0.05, Math.min(0.8, pitch + e.movementY * 0.003)); } };
+  onmousedown = () => {
+    if (!gameStarted || document.pointerLockElement !== renderer.domElement) return;
+    const origin = (inCar ? myCar.position : player.position).clone().add(new THREE.Vector3(0, 1.4, 0));
+    const dir = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+    const b = addBox(origin.x, origin.y, origin.z, 0.2, 0.2, 0.8, 0xffe066, 0xffaa00);
+    bullets.push({ m: b, dir, life: 60 });
+  };
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!gameStarted) {
+      yaw += 0.002;
+      camera.position.set(Math.sin(yaw) * 45, 22, Math.cos(yaw) * 45);
+      camera.lookAt(0, 4, 0);
+      renderer.render(scene, camera);
+      return;
+    }
+
+    const fwd = (keys['KeyW'] ? 1 : 0) - (keys['KeyS'] ? 1 : 0);
+    const turn = (keys['KeyA'] ? 1 : 0) - (keys['KeyD'] ? 1 : 0);
+
+    if (!inCar) {
+      const move = new THREE.Vector3(-Math.sin(yaw) * fwd - Math.cos(yaw) * turn, 0, -Math.cos(yaw) * fwd + Math.sin(yaw) * turn);
+      if (move.length() > 0.01) { move.normalize(); player.position.addScaledVector(move, 0.22); player.rotation.y = Math.atan2(move.x, move.z); }
+    } else {
+      speed = speed * 0.95 + fwd * 0.03;
+      if (Math.abs(speed) > 0.02) myCar.rotation.y += turn * 0.045 * Math.sign(speed);
+      myCar.position.x -= Math.sin(myCar.rotation.y) * speed;
+      myCar.position.z -= Math.cos(myCar.rotation.y) * speed;
+    }
+
+    for (let i = bullets.length - 1; i >= 0; i--) {
+      const b = bullets[i]; b.m.position.addScaledVector(b.dir, 1.4); b.life--;
+      for (const n of npcs) if (n.stun <= 0 && b.m.position.distanceTo(n.g.position) < 1.5) { n.stun = 180; n.g.rotation.x = Math.PI / 2; stars = Math.min(5, stars + 1); b.life = 0; }
+      if (b.life <= 0) { scene.remove(b.m); bullets.splice(i, 1); }
+    }
+
+    for (const n of npcs) {
+      if (n.stun > 0) { n.stun--; if (n.stun === 0) n.g.rotation.x = 0; continue; }
+      if (Math.random() < 0.02) n.dir += (Math.random() - 0.5) * 1.5;
+      if (n.drunk) n.g.rotation.z = Math.sin(Date.now() * 0.005) * 0.25;
+      n.g.position.x += Math.sin(n.dir) * (n.drunk ? 0.03 : 0.06);
+      n.g.position.z += Math.cos(n.dir) * (n.drunk ? 0.03 : 0.06);
+    }
+
+    for (const c of cars) {
+      if (!c.ai) continue;
+      c.g.position.x += 0.25;
+      if (c.g.position.x > 160) c.g.position.x = -160;
+    }
+
+    const target = inCar ? myCar.position : player.position;
+    const dist = inCar ? 10 : 6;
+    camera.position.set(target.x + Math.sin(yaw) * dist, target.y + 3 + pitch * 5, target.z + Math.cos(yaw) * dist);
+    camera.lookAt(target.x, target.y + 1.4, target.z);
+
+    document.getElementById('hud').innerText = `2006 ГОД | HP: ${hp} | ${money} ₽${loot ? ' | В РУКАХ: ' + loot : ''} | РОЗЫСК: ${stars ? '★'.repeat(stars) : 'НЕТ'}`;
+    renderer.render(scene, camera);
   }
-};
-onkeyup = e => keys[e.code] = false;
-
-document.getElementById('startBtn').onclick = () => {
-  document.getElementById('menu').style.display = 'none';
-  renderer.domElement.requestPointerLock();
-};
-renderer.domElement.onclick = () => { if (document.pointerLockElement !== renderer.domElement) renderer.domElement.requestPointerLock(); };
-onmousemove = e => { if (document.pointerLockElement === renderer.domElement) { yaw -= e.movementX * 0.003; pitch = Math.max(0.05, Math.min(0.8, pitch + e.movementY * 0.003)); } };
-onmousedown = () => {
-  if (document.pointerLockElement !== renderer.domElement) return;
-  const origin = (inCar ? myCar.position : player.position).clone().add(new THREE.Vector3(0, 1.4, 0));
-  const dir = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
-  const b = addBox(origin.x, origin.y, origin.z, 0.2, 0.2, 0.8, 0xffe066, 0xffaa00);
-  bullets.push({ m: b, dir, life: 60 });
-};
-
-function animate() {
-  requestAnimationFrame(animate);
-  const fwd = (keys['KeyW'] ? 1 : 0) - (keys['KeyS'] ? 1 : 0);
-  const turn = (keys['KeyA'] ? 1 : 0) - (keys['KeyD'] ? 1 : 0);
-
-  if (!inCar) {
-    const move = new THREE.Vector3(-Math.sin(yaw) * fwd - Math.cos(yaw) * turn, 0, -Math.cos(yaw) * fwd + Math.sin(yaw) * turn);
-    if (move.length() > 0.01) { move.normalize(); player.position.addScaledVector(move, 0.22); player.rotation.y = Math.atan2(move.x, move.z); }
-  } else {
-    speed = speed * 0.95 + fwd * 0.03;
-    if (Math.abs(speed) > 0.02) myCar.rotation.y += turn * 0.045 * Math.sign(speed);
-    myCar.position.x -= Math.sin(myCar.rotation.y) * speed;
-    myCar.position.z -= Math.cos(myCar.rotation.y) * speed;
-  }
-
-  for (let i = bullets.length - 1; i >= 0; i--) {
-    const b = bullets[i]; b.m.position.addScaledVector(b.dir, 1.4); b.life--;
-    for (const n of npcs) if (n.stun <= 0 && b.m.position.distanceTo(n.g.position) < 1.5) { n.stun = 180; n.g.rotation.x = Math.PI / 2; stars = Math.min(5, stars + 1); b.life = 0; }
-    if (b.life <= 0) { scene.remove(b.m); bullets.splice(i, 1); }
-  }
-
-  for (const n of npcs) {
-    if (n.stun > 0) { n.stun--; if (n.stun === 0) n.g.rotation.x = 0; continue; }
-    if (Math.random() < 0.02) n.dir += (Math.random() - 0.5) * 1.5;
-    if (n.drunk) n.g.rotation.z = Math.sin(Date.now() * 0.005) * 0.25;
-    n.g.position.x += Math.sin(n.dir) * (n.drunk ? 0.03 : 0.06);
-    n.g.position.z += Math.cos(n.dir) * (n.drunk ? 0.03 : 0.06);
-  }
-
-  for (const c of cars) {
-    if (!c.ai) continue;
-    c.g.position.x += 0.25;
-    if (c.g.position.x > 160) c.g.position.x = -160;
-  }
-
-  const target = inCar ? myCar.position : player.position;
-  const dist = inCar ? 10 : 6;
-  camera.position.set(target.x + Math.sin(yaw) * dist, target.y + 3 + pitch * 5, target.z + Math.cos(yaw) * dist);
-  camera.lookAt(target.x, target.y + 1.4, target.z);
-
-  document.getElementById('hud').innerText = `2006 ГОД | HP: ${hp} | ${money} ₽${loot ? ' | В РУКАХ: ' + loot : ''} | РОЗЫСК: ${stars ? '★'.repeat(stars) : 'НЕТ'}`;
-  renderer.render(scene, camera);
+  animate();
 }
-animate();
+init3D();
 </script>
 </body>
 </html>
