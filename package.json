@@ -1,0 +1,22 @@
+{
+  "name": "gta-criminal-russia-2",
+  "version": "2.0.0",
+  "description": "GTA: Криминальная Россия 2 (2006)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.russia2006.gta2",
+    "productName": "GTA Criminal Russia 2",
+    "win": {
+      "target": "portable",
+      "icon": "icon.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
